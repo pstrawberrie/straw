@@ -9,23 +9,23 @@
   --color-bg: #121318;
 
   /* Neon Pink */
-  --color-pink: #FF2A6D;
+  --color-pink: #ff2a6d;
   --color-pink-text: #000;
 
   /* Neon Cyan */
-  --color-cyan: #00F5FF;
+  --color-cyan: #00f5ff;
 
   /* Pastel Green */
-  --color-green: #A8F9D4;
+  --color-green: #a8f9d4;
   --color-green-text: #000;
 
   /* Pastel Peach */
-  --color-peach: #FFCCB6;
+  --color-peach: #ffccb6;
 
   /* Text hierarchy */
-  --color-text-title: #F8F9FA;
-  --color-text: #D0D4DC;
-  --color-text-muted: #878E9E;
+  --color-text-title: #f8f9fa;
+  --color-text: #d0d4dc;
+  --color-text-muted: #878e9e;
 
   /*-- ================ --*/
   /*-- SPACING --*/
@@ -208,7 +208,7 @@ time,
 /*-- Global Containers --*/
 /*----------------------*/
 .page {
-  width: min(100%, 80rem);
+  width: min(100%, var(--width-lg));
   margin-inline: auto;
   padding-inline: var(--space-page);
 }

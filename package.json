@@ -23,7 +23,7 @@
     "fsevents@2.3.3": true
   },
   "devDependencies": {
-    "@iconify-json/stash": "^1.2.4",
+    "@iconify-json/garden": "^1.2.8",
     "@iconify-json/svg-spinners": "^1.2.4",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2"
