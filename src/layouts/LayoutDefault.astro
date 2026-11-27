@@ -1,0 +1,18 @@
+---
+import CommonHead from "@components/structure/CommonHead.astro";
+// import GlobalNav from "@components/structure/GlobalNav.astro";
+// import AdminNav from "@components/structure/AdminNav.astro";
+// import Footer from "@components/structure/Footer.astro";
+// import BackToTop from "@components/structure/BackToTop.astro";
+// import Atmosphere from "@components/visual/Atmosphere.astro";
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+    <CommonHead title={title} description={description} />
+    <body>
+        <slot />
+    </body>
+</html>

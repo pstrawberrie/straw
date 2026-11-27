@@ -1,0 +1,11 @@
+---
+import { Icon } from "astro-icon/components";
+const { active, size } = Astro.props;
+---
+
+{active && (
+  <Icon
+    name="svg-spinners:gooey-balls-1"
+    style={`width:${size ? size : 69}px;height:auto;color: #ff0;`}
+  />
+)}

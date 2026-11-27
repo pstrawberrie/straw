@@ -1,0 +1,101 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  subtitleCount?: number;
+  subtitleLabel?: string;
+  underline?: boolean;
+  noBottomPadding?: boolean;
+  reducedTopPadding?: boolean;
+}
+
+const {
+  title,
+  subtitle,
+  subtitleCount,
+  subtitleLabel,
+  underline = true,
+  noBottomPadding = false,
+  reducedTopPadding = false,
+} = Astro.props;
+const hasCountSubtitle =
+  typeof subtitleCount === "number" && Boolean(subtitleLabel);
+---
+
+<header
+  class:list={[
+    "hero",
+    {
+      "has-underline": underline,
+      "no-bottom-padding": noBottomPadding,
+      "reduced-top-padding": reducedTopPadding,
+    },
+  ]}
+>
+  <h1>{title}</h1>
+  {
+    hasCountSubtitle ? (
+      <p>
+        <strong data-library-hero-count>{subtitleCount}</strong> {subtitleLabel}
+      </p>
+    ) : (
+      subtitle && <p>{subtitle}</p>
+    )
+  }
+</header>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    text-align: center;
+    padding-block: var(--space-10);
+    text-shadow: var(--text-main-shadow-glow);
+  }
+
+  .hero.no-bottom-padding {
+    padding-block-end: 0;
+  }
+
+  .hero.reduced-top-padding {
+    padding-block-start: var(--space-6);
+  }
+
+  h1 {
+    color: var(--color-text-title);
+    text-shadow:
+      0 0 0.8rem rgb(255 255 255 / 15%),
+      0 0 2.5rem rgb(232 185 104 / 12%);
+  }
+
+  p {
+    line-height: 1;
+    color: var(--color-light-soft);
+    font-size: var(--text-sm);
+    letter-spacing: 0.12em;
+    text-transform: lowercase;
+    font-variant: small-caps;
+  }
+
+  p strong {
+    color: var(--color-text-title);
+    font-weight: 700;
+  }
+
+  .hero.has-underline::after {
+    content: "";
+    width: min(22rem, 52vw);
+    height: 1px;
+    margin-block-start: var(--space-4);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--color-light-deep) 50%,
+      transparent 100%
+    );
+    opacity: 0.68;
+  }
+</style>

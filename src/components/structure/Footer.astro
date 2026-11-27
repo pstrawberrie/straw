@@ -1,0 +1,170 @@
+---
+import CONSTS from "@consts";
+import { Mail } from "@lucide/astro";
+import ContactModal from "@components/structure/ContactModal.astro";
+---
+
+<footer class="site-footer">
+  <div class="footer-horizon" aria-hidden="true"></div>
+
+  <div class="page footer-content">
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a class="footer-home" href="/" aria-label="Home" title="Home">
+        <img src="/logo.png" alt="" aria-hidden="true" loading="lazy" />
+      </a>
+
+      {CONSTS.FOOTER_LINKS.map(({ href, title }) => <a href={href}>{title}</a>)}
+    </nav>
+
+    <div class="footer-meta">
+      <button
+        class="footer-contact"
+        type="button"
+        data-modal-open="contact-modal"
+      >
+        <Mail aria-hidden="true" size={15} stroke-width={1.75} />
+        <span>Contact</span>
+      </button>
+    </div>
+  </div>
+
+  <ContactModal />
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    z-index: 1;
+    margin-block-start: var(--space-10);
+    padding-block-end: clamp(5rem, 8vw, 9rem);
+  }
+
+  .footer-horizon {
+    position: relative;
+    width: min(100%, 120rem);
+    margin-inline: auto;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(185 120 50 / 10%) 8%,
+      rgb(232 185 104 / 38%) 34%,
+      rgb(255 216 138 / 72%) 50%,
+      rgb(232 185 104 / 38%) 66%,
+      rgb(185 120 50 / 10%) 92%,
+      transparent 100%
+    );
+    box-shadow:
+      0 0 0.45rem rgb(232 185 104 / 18%),
+      0 0 1.6rem rgb(185 120 50 / 12%);
+  }
+
+  .footer-horizon::before,
+  .footer-horizon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+
+  .footer-horizon::before {
+    top: -2.5rem;
+    width: min(48rem, 72vw);
+    height: 5rem;
+    background: radial-gradient(
+      ellipse at center,
+      rgb(232 185 104 / 10%) 0%,
+      rgb(185 120 50 / 4%) 38%,
+      transparent 72%
+    );
+    filter: blur(0.75rem);
+  }
+
+  .footer-horizon::after {
+    top: 50%;
+    width: min(14rem, 36vw);
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 216 138 / 84%),
+      transparent
+    );
+    box-shadow:
+      0 0 0.7rem rgb(255 216 138 / 42%),
+      0 0 2.4rem rgb(232 185 104 / 26%);
+  }
+
+  .footer-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-block-start: var(--space-6);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-text-faint);
+    font-size: var(--text-xs);
+    text-decoration: none;
+  }
+
+  .footer-links a:is(:hover, :focus-visible) {
+    color: var(--color-light-soft);
+  }
+
+  .footer-home img {
+    width: 1.55rem;
+    filter: drop-shadow(0 0 0.16rem rgb(255 216 138 / 78%))
+      drop-shadow(0 0 0.42rem rgb(232 185 104 / 58%))
+      drop-shadow(0 0 0.9rem rgb(185 120 50 / 34%));
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-3);
+  }
+
+  .footer-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 0.25rem var(--space-3);
+    color: var(--color-text-faint);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    background: rgb(255 255 255 / 1.5%);
+    border: 1px solid var(--color-border-faint);
+    border-radius: 999rem;
+  }
+
+  .footer-contact:is(:hover, :focus-visible) {
+    color: var(--color-light-soft);
+    background: rgb(255 255 255 / 2.5%);
+    border-color: var(--color-border-soft);
+  }
+
+  @media (width < 40rem) {
+    .footer-content {
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .footer-meta {
+      align-items: flex-start;
+    }
+  }
+</style>

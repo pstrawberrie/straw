@@ -1,0 +1,257 @@
+:root {
+  /*-- ================ --*/
+  /*-- COLORS --*/
+  /* 60% bg color
+  /* 30% pure black + standard text
+  /* 10% neon + black text */
+  /*-- ================ --*/
+  /* Backgrounds */
+  --color-bg: #121318;
+
+  /* Neon Pink */
+  --color-pink: #FF2A6D;
+  --color-pink-text: #000;
+
+  /* Neon Cyan */
+  --color-cyan: #00F5FF;
+
+  /* Pastel Green */
+  --color-green: #A8F9D4;
+  --color-green-text: #000;
+
+  /* Pastel Peach */
+  --color-peach: #FFCCB6;
+
+  /* Text hierarchy */
+  --color-text-title: #F8F9FA;
+  --color-text: #D0D4DC;
+  --color-text-muted: #878E9E;
+
+  /*-- ================ --*/
+  /*-- SPACING --*/
+  /*-- ================ --*/
+  /* Common Breakpoint Values */
+  /* 48rem = 768px */
+  --width-sm: 48rem;
+  /* 64rem = 1024px */
+  --width-md: 64rem;
+  /* 80rem = 1280px */
+  --width-lg: 80rem;
+  /* 90rem = 1440px */
+  --width-xl: 90rem;
+  /* 120rem = 1920px */
+  --width-xxl: 120rem;
+
+  /* Breakpoint Examples */
+  /* @media (width >= 64rem) { if width is >= to 1024px ie. min-width: 1024px } */
+  /* @media (width < 64rem) { if width is < than 1024px ie. max-width: 1023.999px } */
+
+  /* Primitive spacing scale */
+  --space-1: 0.25rem; /* 4px */
+  --space-2: 0.5rem; /* 8px */
+  --space-3: 0.75rem; /* 12px */
+  --space-4: 1rem; /* 16px */
+  --space-5: 1.5rem; /* 24px */
+  --space-6: 2rem; /* 32px */
+  --space-7: 3rem; /* 48px */
+  --space-8: 4rem; /* 64px */
+  --space-9: 5rem; /* 80px */
+  --space-10: 6rem; /* 96px */
+
+  /* Fluid structural spacing */
+  --space-section: clamp(0.75rem, 0.5625rem + 0.75vw, 1.25rem);
+  --space-page: clamp(1rem, 0.65rem + 1.5vw, 2rem);
+
+  /* Semantic spacing */
+  --space-heading: 0.75rem;
+  --space-content: 1.5rem;
+  --space-group: 2rem;
+  --card-grid-gap: clamp(1.5rem, 2vw, 2.5rem);
+
+  /*-- ================ --*/
+  /*-- ANIMATIONS --*/
+  /*-- ================ --*/
+  /* Durations */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 350ms;
+
+  /* Easing */
+  --ease-standard: ease;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /*-- ================ --*/
+  /*-- TEXT--*/
+  /*-- ================ --*/
+  /* Typography */
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.825rem);
+  --text-sm: clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem);
+  --text-base: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1.04rem + 0.4vw, 1.35rem);
+
+  --heading-sm: clamp(1.25rem, 1.1rem + 0.7vw, 1.7rem);
+  --heading-md: clamp(1.6rem, 1.3rem + 1.4vw, 2.5rem);
+  --heading-lg: clamp(2.1rem, 1.5rem + 3vw, 4rem);
+
+  /*-- ================ --*/
+  /*-- DEFINITIONS --*/
+  /*-- ================ --*/
+  color-scheme: dark;
+  background-color: var(--color-bg);
+  background:
+    radial-gradient(
+      ellipse 44rem 30rem at 70% 12rem,
+      var(--ambient-light-bg) 0%,
+      transparent 100%
+    ),
+    var(--color-bg);
+  color: var(--color-text);
+
+  /*-- ================ --*/
+  /*-- QUIRKS --*/
+  /*-- ================ --*/
+  /* iPhone inputs */
+  @media (width >= 64rem) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}
+
+/*----------------------*/
+/*-- Global Common --*/
+/*----------------------*/
+body {
+  min-height: 100vh;
+  font-family: sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+/*----------------------*/
+/*-- Global Type --*/
+/*----------------------*/
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h1 {
+  font-family: var(--font-title);
+  font-size: var(--heading-lg);
+}
+
+h2 {
+  font-size: var(--heading-md);
+}
+
+h3 {
+  font-size: var(--heading-sm);
+}
+
+h4 {
+  font-family: var(--font-title);
+}
+
+small,
+.text-small {
+  font-size: var(--text-sm);
+}
+
+.text-large {
+  font-size: var(--text-lg);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+code,
+pre,
+time,
+.text-mono {
+  font-family: monospace;
+}
+
+/*----------------------*/
+/*-- Page Flow --*/
+/*----------------------*/
+.flow {
+  --flow-space: var(--space-content);
+
+  &.tight {
+    --flow-space: var(--space-3);
+  }
+
+  &.loose {
+    --flow-space: var(--space-group);
+  }
+}
+
+.flow > *:not(.hero) + * {
+  margin-block-start: var(--flow-space);
+}
+
+/*----------------------*/
+/*-- Global Containers --*/
+/*----------------------*/
+.page {
+  width: min(100%, 80rem);
+  margin-inline: auto;
+  padding-inline: var(--space-page);
+}
+
+.page.sm {
+  width: min(100%, var(--width-sm));
+}
+
+.page.md {
+  width: min(100%, var(--width-md));
+}
+
+.page.lg {
+  width: min(100%, var(--width-lg));
+}
+
+.page.xl {
+  width: min(100%, var(--width-xl));
+}
+
+.page.xxl {
+  width: min(100%, var(--width-xxl));
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-content);
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+section {
+  padding-block: var(--space-section);
+}
+
+section + section,
+section + script + section {
+  /* accounting for scripts after sections */
+  padding-block-start: 0;
+}

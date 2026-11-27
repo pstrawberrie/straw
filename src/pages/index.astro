@@ -1,0 +1,30 @@
+---
+import CONSTS from "@consts";
+import LayoutDefault from "@layouts/LayoutDefault.astro";
+import Loader from "@components/page/Loader.astro";
+---
+
+<LayoutDefault description={CONSTS.SITE_DESC}>
+  <main class="page index-page">
+    <h1 style="font-size: 40px;color: #fff;font-family: var(--font-title);-webkit-text-stroke: 1px var(--color-pink)">
+      pstraw
+    </h1>
+    <p style="background: #000; padding: 1rem; border: 8px solid #222;">
+      <b>Deadlights jack</b> lad schooner scallywag dance the hempen jig
+      carouser broadside cable strike colors. Bring a spring upon her cable
+      holystone{" "}
+      <b>
+        <u>
+          <i>blow the man down</i>
+        </u>
+      </b>{" "}
+      spanker Shiver me timbers to go on account lookout wherry doubloon chase.
+      Belay yo-ho-ho keelhaul squiffy black spot yardarm spyglass sheet transom
+      heave to.
+    </p>
+    <h1 style="font-size: 100px;color: #000;-webkit-text-stroke: 1px var(--color-green)">
+      Astro
+    </h1>
+    <Loader active={true} />
+  </main>
+</LayoutDefault>

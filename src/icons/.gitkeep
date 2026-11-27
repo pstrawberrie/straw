@@ -1,0 +1,2 @@
+local SVG icons go here and can be loaded through astro-icons
+this file is mostly to clear the warning that there is no src/icons directory

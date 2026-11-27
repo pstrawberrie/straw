@@ -1,0 +1,93 @@
+---
+import { ChevronUp } from "@lucide/astro";
+---
+
+<button class="back-to-top" type="button" aria-label="Back to top" title="Back to top" data-back-to-top>
+  <ChevronUp aria-hidden="true" size={18} stroke-width={1.75} />
+</button>
+
+<script>
+  function setupBackToTop() {
+    const button = document.querySelector<HTMLButtonElement>("[data-back-to-top]");
+    const footer = document.querySelector<HTMLElement>(".site-footer");
+
+    if (!button || !footer || button.dataset.ready === "true") return;
+
+    button.dataset.ready = "true";
+    const baseBottom = Number.parseFloat(getComputedStyle(button).bottom) || 16;
+    let scheduled = false;
+
+    const update = () => {
+      scheduled = false;
+      const shouldShow = window.scrollY > Math.max(480, window.innerHeight * 0.65);
+      button.classList.toggle("is-visible", shouldShow);
+
+      const footerTop = footer.getBoundingClientRect().top;
+      const footerOverlap = Math.max(0, window.innerHeight - footerTop);
+      button.style.bottom = `${baseBottom + footerOverlap}px`;
+    };
+
+    const scheduleUpdate = () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(update);
+    };
+
+    button.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
+    });
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    update();
+  }
+
+  setupBackToTop();
+  document.addEventListener("astro:page-load", setupBackToTop);
+</script>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    right: var(--space-page);
+    bottom: var(--space-page);
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--color-text-faint);
+    background: rgb(20 19 17 / 82%);
+    border: 1px solid var(--color-border-soft);
+    border-radius: 999rem;
+    box-shadow: 0 0 1.25rem rgb(185 120 50 / 6%);
+    backdrop-filter: blur(0.5rem);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0.35rem);
+    transition:
+      opacity var(--duration-fast),
+      transform var(--duration-fast),
+      color var(--duration-fast),
+      border-color var(--duration-fast);
+  }
+
+  .back-to-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .back-to-top:is(:hover, :focus-visible) {
+    color: var(--color-light-soft);
+    border-color: rgb(185 120 50 / 42%);
+  }
+
+  .back-to-top:focus-visible {
+    outline: 1px solid var(--color-light-deep);
+    outline-offset: var(--space-1);
+  }
+</style>

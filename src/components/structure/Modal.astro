@@ -1,0 +1,235 @@
+---
+import { X } from "@lucide/astro";
+
+type Props = {
+  id: string;
+  title: string;
+};
+
+const { id, title } = Astro.props;
+const titleId = `${id}-title`;
+---
+
+<dialog id={id} aria-labelledby={titleId}>
+  <div class="modal-panel">
+    <header>
+      <h2 id={titleId}>{title}</h2>
+      <button type="button" data-modal-close aria-label={`Close ${title}`}>
+        <X aria-hidden="true" size={20} stroke-width={1.75} />
+      </button>
+    </header>
+
+    <div class="modal-content">
+      <slot />
+    </div>
+  </div>
+</dialog>
+
+<script>
+  function setupModals() {
+    const syncDocumentScrollLock = () => {
+      document.documentElement.classList.toggle(
+        "modal-open",
+        Boolean(document.querySelector("dialog[open]")),
+      );
+    };
+
+    document.querySelectorAll<HTMLDialogElement>("dialog[id]").forEach((dialog) => {
+      if (dialog.dataset.ready === "true") return;
+
+      dialog.dataset.ready = "true";
+
+      const finishClose = () => {
+        dialog.classList.remove("is-closing");
+        dialog.close();
+      };
+
+      const close = () => {
+        if (!dialog.open || dialog.classList.contains("is-closing")) return;
+
+        dialog.classList.add("is-closing");
+
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          finishClose();
+          return;
+        }
+
+        dialog.addEventListener("transitionend", finishClose, { once: true });
+        window.setTimeout(() => {
+          if (dialog.open) finishClose();
+        }, 250);
+      };
+
+      dialog
+        .querySelectorAll<HTMLButtonElement>("[data-modal-close]")
+        .forEach((button) => button.addEventListener("click", close));
+
+      dialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        close();
+      });
+
+      dialog.addEventListener("close", syncDocumentScrollLock);
+
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) close();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>("[data-modal-open]").forEach((button) => {
+      if (button.dataset.modalReady === "true") return;
+
+      button.dataset.modalReady = "true";
+      button.addEventListener("click", () => {
+        const id = button.dataset.modalOpen;
+        const dialog = id
+          ? document.querySelector<HTMLDialogElement>(`#${id}`)
+          : null;
+
+        if (!dialog) return;
+
+        dialog.showModal();
+        document.documentElement.classList.add("modal-open");
+      });
+    });
+
+    syncDocumentScrollLock();
+  }
+
+  document.addEventListener("astro:page-load", setupModals);
+  setupModals();
+</script>
+
+<style>
+  :global(html) {
+    scrollbar-gutter: stable;
+  }
+
+  :global(html.modal-open body) {
+    overflow: hidden;
+  }
+
+  dialog {
+    width: min(calc(100% - (var(--space-page) * 2)), 34rem);
+    max-height: min(80vh, 40rem);
+    margin: clamp(5rem, 12vh, 8rem) auto auto;
+    padding: 0;
+    border: 1px solid var(--color-border-soft);
+    border-radius: 0.3rem;
+    color: var(--color-text-main);
+    background:
+      radial-gradient(
+        ellipse 28rem 14rem at 50% 0%,
+        rgb(232 185 104 / 5%) 0%,
+        transparent 72%
+      ),
+      rgb(15 15 14 / 93%);
+    box-shadow:
+      0 1rem 4rem rgb(0 0 0 / 45%),
+      0 0 3.5rem rgb(232 185 104 / 10%);
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.985);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out),
+      overlay var(--duration-base) allow-discrete,
+      display var(--duration-base) allow-discrete;
+  }
+
+  dialog[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  dialog.is-closing {
+    opacity: 0;
+    transform: translateY(0.35rem) scale(0.99);
+  }
+
+  dialog::backdrop {
+    background: rgb(4 4 3 / 74%);
+    opacity: 0;
+    backdrop-filter: blur(0.2rem);
+    transition:
+      opacity var(--duration-base),
+      overlay var(--duration-base) allow-discrete,
+      display var(--duration-base) allow-discrete;
+  }
+
+  dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  dialog.is-closing::backdrop {
+    opacity: 0;
+  }
+
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      transform: translateY(0.5rem) scale(0.985);
+    }
+
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .modal-panel {
+    padding: var(--space-5);
+  }
+
+  header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block-end: var(--space-4);
+  }
+
+  header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      var(--color-border-soft) 0%,
+      var(--color-border-soft) 72%,
+      transparent 100%
+    );
+  }
+
+  h2 {
+    color: var(--color-text-title);
+    font-size: var(--heading-sm);
+    text-shadow: 0 0 1.4rem rgb(232 185 104 / 8%);
+  }
+
+  [data-modal-close] {
+    flex: 0 0 auto;
+    padding: var(--space-2);
+    border: 1px solid transparent;
+    border-radius: 999rem;
+    color: var(--color-text-muted);
+  }
+
+  [data-modal-close]:hover {
+    color: var(--color-light-soft);
+    border-color: var(--color-border-faint);
+    background: rgb(255 255 255 / 2%);
+  }
+
+  [data-modal-close]:focus-visible {
+    outline: 2px solid var(--color-light-soft);
+    outline-offset: var(--space-1);
+  }
+
+  .modal-content {
+    margin-block-start: var(--space-4);
+    color: var(--color-text-muted);
+  }
+</style>
