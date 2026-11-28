@@ -14,6 +14,7 @@
 
   /* Neon Cyan */
   --color-cyan: #00f5ff;
+  --color-cyan-text: #000;
 
   /* Pastel Green */
   --color-green: #a8f9d4;
@@ -21,6 +22,7 @@
 
   /* Pastel Peach */
   --color-peach: #ffccb6;
+  --color-peach-text: #000;
 
   /* Text hierarchy */
   --color-text-title: #f8f9fa;

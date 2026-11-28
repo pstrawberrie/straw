@@ -1,0 +1,23 @@
+---
+import CONSTS from "@consts";
+import LayoutDefault from "@layouts/LayoutDefault.astro";
+import Carousel from "@components/page/Carousel.astro";
+
+// random images
+const count = 4;
+const imageFiles = import.meta.glob("/public/media/posters/*.webp");
+const allPaths = Object.keys(imageFiles).map((path) =>
+  path.replace("/public", ""),
+);
+const randomImages = allPaths.sort(() => 0.5 - Math.random()).slice(0, count);
+---
+
+<LayoutDefault description={CONSTS.SITE_DESC}>
+  <main class="test-page">
+    <Carousel>
+      {randomImages.map((src) => (
+        <img src={src} alt="Random poster" loading="lazy" />
+      ))}
+    </Carousel>
+  </main>
+</LayoutDefault>

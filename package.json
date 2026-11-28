@@ -23,8 +23,9 @@
     "fsevents@2.3.3": true
   },
   "devDependencies": {
-    "@iconify-json/garden": "^1.2.8",
+    "@iconify-json/streamline-plump": "^1.2.0",
     "@iconify-json/svg-spinners": "^1.2.4",
+    "embla-carousel": "^8.6.0",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2"
   }

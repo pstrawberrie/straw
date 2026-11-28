@@ -1,0 +1,75 @@
+---
+import type { EmblaOptionsType } from "embla-carousel";
+
+interface Props {
+  options?: EmblaOptionsType;
+  class?: string;
+}
+
+const { options = {}, class: className = "" } = Astro.props;
+---
+
+<div
+  class:list={["embla", className]}
+  data-embla-options={JSON.stringify(options)}
+>
+  <div class="embla__viewport">
+    <div class="embla__container">
+      <slot />
+    </div>
+  </div>
+  <button class="embla__prev" type="button" aria-label="Previous slide">
+    Prev
+  </button>
+  <button class="embla__next" type="button" aria-label="Next slide">
+    Next
+  </button>
+</div>
+
+<style>
+  .embla {
+    position: relative;
+  }
+  .embla__viewport {
+    overflow: hidden;
+  }
+  .embla__container {
+    display: flex;
+    touch-action: pan-y pinch-zoom;
+  }
+  /* Target slotted slides directly */
+  .embla__container > :global(*) {
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+</style>
+
+<script>
+  import EmblaCarousel from "embla-carousel";
+
+  function initCarousels() {
+    const wrappers = document.querySelectorAll<HTMLElement>(".embla");
+
+    wrappers.forEach((wrapper) => {
+      if (wrapper.dataset.initialized === "true") return;
+
+      const viewport = wrapper.querySelector<HTMLElement>(".embla__viewport");
+      const prevBtn = wrapper.querySelector<HTMLButtonElement>(".embla__prev");
+      const nextBtn = wrapper.querySelector<HTMLButtonElement>(".embla__next");
+
+      if (!viewport) return;
+
+      const options = JSON.parse(wrapper.dataset.emblaOptions || "{}");
+      const embla = EmblaCarousel(viewport, options);
+
+      prevBtn?.addEventListener("click", () => embla.scrollPrev());
+      nextBtn?.addEventListener("click", () => embla.scrollNext());
+
+      wrapper.dataset.initialized = "true";
+    });
+  }
+
+  // Runs on initial load and works with Astro View Transitions
+  initCarousels();
+  document.addEventListener("astro:after-swap", initCarousels);
+</script>

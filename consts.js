@@ -3,13 +3,21 @@ export default {
   SITE_TITLE: "pstraw.net",
   SITE_DESC: "A personal web archive",
   NAV_LINKS: [
-    { href: "/notes", title: "Notes", icon: "garden:knowledge-base-26" },
-    { href: "/watches", title: "Watches", icon: "garden:video-fill-20" },
+    { href: "/notes", title: "Notes", icon: "streamline-plump:script-2-remix" },
+    {
+      href: "/watches",
+      title: "Watches",
+      icon: "streamline-plump:film-slate-remix",
+    },
     {
       href: "/listens",
       title: "Listens",
-      icon: "garden:play-circle-stroke-12",
+      icon: "streamline-plump:music-note-2-remix",
     },
-    { href: "/tools", title: "Tools", icon: "garden:platform-26" },
+    {
+      href: "/tools",
+      title: "Tools",
+      icon: "streamline-plump:magic-wand-1-remix",
+    },
   ],
 };
